@@ -3,7 +3,6 @@ declare(strict_types=1);
 require 'inc/lib.inc.php';
 require 'inc/data.inc.php';
 
-// Приветствие по времени суток
 $hour = getdate()['hours'];
 if ($hour >= 0 && $hour < 6) {
     $welcome = 'Доброй ночи';
@@ -17,7 +16,6 @@ if ($hour >= 0 && $hour < 6) {
     $welcome = 'Доброй ночи';
 }
 
-// Инициализация заголовков страницы
 $title = 'Сайт нашей школы';
 $header = "$welcome, Гость!";
 $id = strtolower(strip_tags(trim($_GET['id'] ?? '')));
