@@ -1,4 +1,5 @@
 <?php
+
 $dbFile = __DIR__ . '/db/users.txt';
 $dbDir = __DIR__ . '/db';
 
@@ -10,14 +11,15 @@ if (!file_exists($dbFile)) {
     file_put_contents($dbFile, '');
 }
 
+
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $fname = trim($_POST['fname'] ?? '');
     $lname = trim($_POST['lname'] ?? '');
     
     if ($fname !== '' && $lname !== '') {
-        // Записываем имя и фамилию на разных строках
-        $data = $fname . "\n" . $lname . "\n";
-        file_put_contents($dbFile, $data, FILE_APPEND);
+        // Одна строка = одна запись "Имя Фамилия"
+        $line = $fname . ' ' . $lname . "\n";
+        file_put_contents($dbFile, $line, FILE_APPEND);
         
         // Перезагрузка страницы
         header('Location: ' . $_SERVER['PHP_SELF']);
@@ -26,11 +28,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 }
 
 $lines = file($dbFile, FILE_IGNORE_NEW_LINES | FILE_SKIP_EMPTY_LINES);
-
-$users = [];
-for ($i = 0; $i + 1 < count($lines); $i += 2) {
-    $users[] = ['fname' => $lines[$i], 'lname' => $lines[$i + 1]];
-}
 
 $size = filesize($dbFile);
 ?>
@@ -53,12 +50,10 @@ $size = filesize($dbFile);
 
 <hr>
 
-<?php if (count($users) > 0): ?>
+<?php if (count($lines) > 0): ?>
 <pre>
-<?php foreach ($users as $i => $u): ?>
-<?= ($i + 1) ?> <?= $u['fname'] ?>
-  <?= $u['lname'] ?>
-
+<?php foreach ($lines as $i => $line): ?>
+<?= ($i + 1) ?> <?= htmlspecialchars($line) ?>
 <?php endforeach; ?>
 </pre>
 <p>Размер файла: <?= $size ?> байт</p>
