@@ -64,5 +64,12 @@
 		<li><a href="lab5/upload/index.php">upload/index.php</a> — галерея изображений</li>
 		<li><a href="lab3/site/index.php?id=contact">site/?id=contact</a> — форма обратной связи (email)</li>
 	</ul>
+	<h2>Лабораторная работа №6. Cookie и сессии</h2>
+	<ul>
+		<li><a href="lab6/cookie.php">cookie.php</a> — счётчик посещений через куки</li>
+		<li><a href="lab6/page1.php">page1.php</a> — сессии, страница 1</li>
+		<li><a href="lab6/page2.php">page2.php</a> — сессии, страница 2</li>
+		<li><a href="lab6/page3.php">page3.php</a> — сессии, страница 3</li>
+	</ul>
 </body>
 </html>
