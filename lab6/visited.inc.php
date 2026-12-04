@@ -1,11 +1,5 @@
 <?php
 declare(strict_types=1);
-
-/**
- * Выводит список всех посещённых страниц из сессии.
- *
- * @return void
- */
 function printVisitedPages(): void
 {
     if (!isset($_SESSION['visited']) || empty($_SESSION['visited'])) {
@@ -21,6 +15,5 @@ function printVisitedPages(): void
     echo '</ol>';
 }
 
-// Выводим список
 printVisitedPages();
 ?>
