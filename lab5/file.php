@@ -27,7 +27,6 @@ function readFromFile(string $filename): array
     return file($filename, FILE_IGNORE_NEW_LINES | FILE_SKIP_EMPTY_LINES);
 }
 
-// Константа с путём к файлу
 define('DB_FILE', __DIR__ . '/db/users.txt');
 
 // Обработка POST-запроса
@@ -36,9 +35,12 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $lname = trim(strip_tags($_POST['lname'] ?? ''));
     
     if ($fname !== '' && $lname !== '') {
-        $line = htmlspecialchars($fname, ENT_QUOTES, 'UTF-8') . ' ' . htmlspecialchars($lname, ENT_QUOTES, 'UTF-8');
+        // Формируем запись: имя и фамилия на разных строках
+        $line = htmlspecialchars($fname, ENT_QUOTES, 'UTF-8') . "\n" . htmlspecialchars($lname, ENT_QUOTES, 'UTF-8');
         
+        // Записываем в файл
         if (writeToFile(DB_FILE, $line)) {
+            // Редирект для предотвращения повторной отправки (PRG паттерн)
             header('Location: ' . $_SERVER['PHP_SELF']);
             exit;
         } else {
@@ -49,8 +51,18 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     }
 }
 
-$users = readFromFile(DB_FILE);
+$lines = readFromFile(DB_FILE);
 $fileSize = file_exists(DB_FILE) ? filesize(DB_FILE) : 0;
+
+$users = [];
+for ($i = 0; $i < count($lines); $i += 2) {
+    if (isset($lines[$i]) && isset($lines[$i + 1])) {
+        $users[] = [
+            'fname' => $lines[$i],
+            'lname' => $lines[$i + 1]
+        ];
+    }
+}
 ?>
 <!DOCTYPE html>
 <html lang="ru">
@@ -62,35 +74,4 @@ $fileSize = file_exists(DB_FILE) ? filesize(DB_FILE) : 0;
 </head>
 <body>
 
-<h1>Заполните форму</h1>
-
-<?php if (isset($error)): ?>
-	<p style="color: red;"><b><?= $error ?></b></p>
-<?php endif; ?>
-
-<form method="post" action="<?= $_SERVER['PHP_SELF'] ?>">
-
-Имя: <input type="text" name="fname" required><br>
-Фамилия: <input type="text" name="lname" required><br>
-
-<br>
-
-<input type="submit" value="Отправить!">
-
-</form>
-
-<hr>
-
-<?php if (!empty($users)): ?>
-<pre>
-<?php foreach ($users as $num => $line): ?>
-<?= ($num + 1) ?> <?= htmlspecialchars($line, ENT_QUOTES, 'UTF-8') ?>
-<?php endforeach; ?>
-</pre>
-<p>Размер файла: <?= $fileSize ?> байт</p>
-<?php else: ?>
-<p>Файл пуст. Заполните форму выше.</p>
-<?php endif; ?>
-
-</body>
-</html>
+<h1>Запол
