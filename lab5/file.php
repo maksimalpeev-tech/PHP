@@ -18,7 +18,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     
     if ($fname !== '' && $lname !== '') {
         // Одна строка = одна запись "Имя Фамилия"
-        $line = $fname . ' ' . $lname . "\n";
+        $line = $fname . ' ' . $lname . <br>;
         file_put_contents($dbFile, $line, FILE_APPEND);
         
         // Перезагрузка страницы
