@@ -11,14 +11,13 @@ if (!file_exists($dbFile)) {
     file_put_contents($dbFile, '');
 }
 
-
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $fname = trim($_POST['fname'] ?? '');
     $lname = trim($_POST['lname'] ?? '');
     
     if ($fname !== '' && $lname !== '') {
-        // Одна строка = одна запись "Имя Фамилия"
-        $line = $fname . ' ' . $lname . <br>;
+        // Используем PHP_EOL для корректного переноса строки в файле
+        $line = $fname . ' ' . $lname . PHP_EOL;
         file_put_contents($dbFile, $line, FILE_APPEND);
         
         // Перезагрузка страницы
@@ -28,7 +27,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 }
 
 $lines = file($dbFile, FILE_IGNORE_NEW_LINES | FILE_SKIP_EMPTY_LINES);
-
 $size = filesize($dbFile);
 ?>
 <!DOCTYPE html>
@@ -41,7 +39,7 @@ $size = filesize($dbFile);
 
 <h1>Заполните форму</h1>
 
-<form method="post" action="<?= $_SERVER['PHP_SELF'] ?>">
+<form method="post" action="<?= htmlspecialchars($_SERVER['PHP_SELF']) ?>">
 Имя: <input type="text" name="fname" required><br>
 Фамилия: <input type="text" name="lname" required><br>
 <br>
@@ -54,6 +52,7 @@ $size = filesize($dbFile);
 <pre>
 <?php foreach ($lines as $i => $line): ?>
 <?= ($i + 1) ?> <?= htmlspecialchars($line) ?>
+
 <?php endforeach; ?>
 </pre>
 <p>Размер файла: <?= $size ?> байт</p>
