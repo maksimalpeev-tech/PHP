@@ -1,0 +1,30 @@
+@startuml classes
+skinparam classAttributeIconSize 0
+
+class User {
+  +name: string
+  +login: string
+  -password: string
+  +__construct(name: string, login: string, password: string)
+  +showInfo(): void
+  +__destruct()
+}
+
+class SuperUser {
+  +role: string
+  +__construct(name: string, login: string, password: string, role: string)
+  +showInfo(): void
+}
+
+User <|-- SuperUser
+
+note right of User
+  namespace App\Classes
+  password — private
+end note
+
+note right of SuperUser
+  namespace App\Classes
+  наследует User
+end note
+@enduml
