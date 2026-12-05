@@ -6,18 +6,17 @@ namespace App\Classes;
 /**
  * Класс User — пользователь сайта.
  *
- * Хранит имя, логин и пароль.
- * Свойства объявлены через продвижение параметров конструктора (PHP 8+).
- * Свойство password приватное — инкапсуляция.
+ * Свойства объявлены через продвижение параметров конструктора.
+ * Пароль приватный: доступ снаружи только через getPassword().
  */
 class User
 {
     /**
      * Конструктор с продвижением параметров до свойств.
      *
-     * @param string $name     Имя пользователя (публичное свойство)
-     * @param string $login    Логин пользователя (публичное свойство)
-     * @param string $password Пароль пользователя (приватное свойство)
+     * @param string $name     Имя пользователя
+     * @param string $login    Логин пользователя
+     * @param string $password Пароль пользователя
      */
     public function __construct(
         public string $name,
@@ -27,7 +26,7 @@ class User
     }
 
     /**
-     * Выводит информацию о пользователе.
+     * Выводит информацию о пользователе (включая пароль).
      *
      * @return void
      */
@@ -35,7 +34,17 @@ class User
     {
         echo 'Имя: ' . htmlspecialchars($this->name) . '<br>';
         echo 'Логин: ' . htmlspecialchars($this->login) . '<br>';
-        echo 'Пароль: ' . str_repeat('*', strlen($this->password)) . '<br>';
+        echo 'Пароль: ' . htmlspecialchars($this->password) . '<br>';
+    }
+
+    /**
+     * Возвращает пароль пользователя.
+     *
+     * @return string Пароль
+     */
+    public function getPassword(): string
+    {
+        return $this->password;
     }
 
     /**
