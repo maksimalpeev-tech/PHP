@@ -74,7 +74,7 @@
 	<h2>Лабораторная работа №7. ООП</h2>
 	<ul>
 		<li><a href="lab7/users.php">users.php</a> — классы User и SuperUser</li>
-		<li><a href="lab7/classes.puml">classes.puml</a> — диаграмма классов</li>
+		<li><a href="https://plantuml.apps.uni-hamburg.de/png/hP2nRi8m48PtFyMDH2HIPzG5CJ6ZRfMGcnp1Ql1PjWDIMoJQlW8FmW0JuXsSL-19QeT62OXk7Uzy__T_idaLKd7D5v0Mt9YXjLgyb1R7ASc9U4DuOAn-WIU36juPG5_o1Gx0-4kPXxcWNCZE8b7-VaKwwnvDfvxenpArlIuWXgju3BVXAAJDd5PZEQDUD80bYUn2pF0N6B5repaf5UhMLLE1_w8HGnTrNyfBrCsF7qdIYZ0coI9eaSyjqAp-I1yFxKRn566erFCeoAFn-wOOpfijA2sMt293cK6WtBBQah-1xkHsrQSxkeFRLz_kK7rT51hc3m00">classes.puml</a> — диаграмма классов</li>
 	</ul>
 	<h2>Лабораторная работа №8. Гостевая книга на MySQL</h2>
 	<ul>
