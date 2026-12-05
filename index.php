@@ -71,5 +71,10 @@
 		<li><a href="lab6/page2.php">page2.php</a> — сессии, страница 2</li>
 		<li><a href="lab6/page3.php">page3.php</a> — сессии, страница 3</li>
 	</ul>
+	<h2>Лабораторная работа №7. ООП</h2>
+	<ul>
+		<li><a href="lab7/users.php">users.php</a> — классы User и SuperUser</li>
+		<li><a href="lab7/classes.puml">classes.puml</a> — диаграмма классов</li>
+	</ul>
 </body>
 </html>
