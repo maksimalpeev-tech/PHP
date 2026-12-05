@@ -7,7 +7,7 @@ use App\Classes\SuperUser;
 /**
  * Автозагрузка классов: App\Classes\ИмяКласса → src/Classes/ИмяКласса.php
  *
- * @param string $class Полное имя класса с пространством имён
+ * @param string $class Полное имя класса
  * @return void
  */
 spl_autoload_register(function (string $class): void {
@@ -23,13 +23,12 @@ spl_autoload_register(function (string $class): void {
 
 echo '<h1>Пользователи</h1>';
 
-// Три объекта класса User — параметры сразу в конструктор
 $user1 = new User('Иван Петров', 'ivan', 'secret123');
 $user2 = new User('Мария Сидорова', 'maria', 'pass456');
 $user3 = new User('Алексей Иванов', 'alex', 'qwerty789');
 
-// Объект класса SuperUser
-$user = new SuperUser('Администратор', 'admin', 'adminPass', 'admin');
+// Суперпользователь — Максим
+$user = new SuperUser('Максим', 'maxim', 'maximPass', 'admin');
 
 $user1->showInfo();
 echo '<hr>';
@@ -39,3 +38,6 @@ $user3->showInfo();
 echo '<hr>';
 $user->showInfo();
 echo '<hr>';
+
+// Пример получения пароля снаружи через геттер
+echo 'Пароль Максима через геттер: ' . htmlspecialchars($user->getPassword()) . '<br>';
